@@ -2,6 +2,7 @@
 
 ((synopsis "Procedures to generate ANSI escape sequences")
  (author "Mario Domenech Goulart")
+ (version "0.7")
  (license "BSD")
  (category io)
  (build-dependencies srfi-1)

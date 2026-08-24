@@ -1,7 +1,3 @@
-#!/bin/sh
-#| -*- scheme -*-
-exec csi -s $0 "$@"
-|#
 ; Author: Erik Falor <ewfalor@gmail.com>
 ; CHICKEN Scheme port of the venerable 256colors2.pl program to demonstrate
 ; 256 color capabilities of xterm-compatible terminal emulators
@@ -10,7 +6,14 @@ exec csi -s $0 "$@"
 ; Author: Todd Larason <jtl@molehill.org>
 ; $XFree86: xc/programs/xterm/vttests/256colors2.pl,v 1.2 2002/03/26 01:46:43 dickey Exp $
 
-(use ansi-escape-sequences extras srfi-1)
+(cond-expand
+  (chicken-4
+    (use ansi-escape-sequences extras srfi-1))
+  ((or chicken-5 chicken-6)
+   (import scheme)
+   (load "../ansi-escape-sequences.scm")
+   (import ansi-escape-sequences srfi-1)))
+
 
 ;; use the resources for colors 0-15 - usually more-or-less a
 ;; reproduction of the standard ANSI colors, but possibly more

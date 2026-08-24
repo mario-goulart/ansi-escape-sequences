@@ -22,7 +22,7 @@
  (chicken-4
   (import chicken data-structures)
   (use srfi-1))
- (chicken-5
+ ((or chicken-5 chicken-6)
   (import (chicken base)
           (chicken string))
   (import srfi-1)))

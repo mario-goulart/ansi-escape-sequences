@@ -5,7 +5,7 @@
 (cond-expand
  (chicken-4
   (use posix))
- (chicken-5
+ ((or chicken-5 chicken-6)
   (import (chicken port))))
 
 (set-buffering-mode! (current-output-port) #:none)
