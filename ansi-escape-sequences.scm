@@ -30,12 +30,12 @@
 ;; https://web.archive.org/web/20210226122732/http://ascii-table.com/ansi-escape-sequences.php
 
 (define (csi . args)
-  (string-append "\x1b["
+  (string-append "\x1b;["
                  (string-intersperse (map ->string (butlast args)) ";")
                  (last args)))
 
 (define (osc . args)
-  (string-append "\x1b]"
+  (string-append "\x1b;]"
                  (string-intersperse (map ->string (butlast args)) ";")
                  (last args)))
 
@@ -73,7 +73,7 @@
   (csi "K"))
 
 (define (set-title title)
-  (string-append (osc "0" title "\x07")))
+  (string-append (osc "0" title "\x07;")))
 
 (define (set-text attribs text #!optional (reset #t))
   (let ((valid-attribs '((reset             . 0)
@@ -159,7 +159,7 @@
                               (conc "0" (number->string x 16))
                               (number->string x 16)))
                         (list r g b)) "/"))
-   "\x1b\\"))
+   "\x1b;\\"))
 
 (define (set/reset-mode attrib set?)
   (let ((valid-mode-attribs
